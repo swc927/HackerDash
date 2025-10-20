@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HackerDash by SWC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="full">
+    <header class="topbar">
+      <div class="brand">HackerDash by SWC</div>
+      <div class="controls">
+        <button id="btnPause">Pause</button>
+        <label>Speed<input id="speed" type="range" min="10" max="200" value="60"></label>
+        <button id="btnClear">Clear</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <aside class="panel left">
+        <section class="widget small">
+          <h3>Connections</h3>
+          <ul id="connections"></ul>
+        </section>
+
+        <section class="widget">
+          <h3>Alerts</h3>
+          <div id="alerts" class="alerts"></div>
+        </section>
+
+        <section class="widget">
+          <h3>Targets</h3>
+          <div id="targets" class="targets"></div>
+        </section>
+      </aside>
+
+      <section class="panel centre">
+        <div class="terminal" id="terminal" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel right">
+        <section class="widget">
+          <h3>Throughput</h3>
+          <canvas id="throughput" width="300" height="140"></canvas>
+        </section>
+
+        <section class="widget">
+          <h3>Resource Bars</h3>
+          <div class="bars" id="bars"></div>
+        </section>
+
+        <section class="widget small">
+          <h3>Live Stats</h3>
+          <div id="stats"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="bottombar">
+      <div class="marquee" id="marquee">Simulation only. No instructions for real hacking. All outputs are fictional and for visual demo purposes only.</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
