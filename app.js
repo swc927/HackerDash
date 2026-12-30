@@ -122,7 +122,7 @@ const patterns = [
 
 // main loop
 function tick(){
-  if(!running) return;
+  if(!running || document.hidden) return;
   // push multiple lines each tick according to speed
   const count = Math.max(1, Math.floor(200/speed));
   for(let i=0;i<count;i++){
@@ -194,7 +194,7 @@ let loop = setInterval(tick, 200);
 
 // add a centre "never ending code" stream using setInterval to append hex floods
 setInterval(()=>{
-  if(!running) return;
+  if(!running || document.hidden) return;
   const flood = 'CODE: ' + Array.from({length: rnd(6)+6}).map(()=>hex(8)).join(' ');
   addLine(flood);
 }, 850);
@@ -207,7 +207,7 @@ addLine('Welcome to HackerDash by SWC - Simulation only. No real instructions pr
 
 // ensure accessibility: create a hidden 'typing demo' entry appended now and then
 setInterval(()=>{
-  if(!running) return;
+  if(!running || document.hidden) return;
   const demo = document.createElement('div');
   demo.className='line';
   const password = 'password123'; // intentionally trivial and non-sensitive content
